@@ -90,17 +90,17 @@ async function register(page, dateOfBirth) {
   await button(page, 'Review details').click();
 }
 
-async function placeOpeningWord(page) {
+async function placeOpeningWord(page, firstSquare) {
   const hint = page.getByText(/Playable from this rack:/);
   await visible(hint);
   const text = await hint.locator('..').innerText();
   const word = text.match(/Playable from this rack:\s*([A-Z]+)/)?.[1] ??
     (await hint.innerText()).match(/Playable from this rack:\s*([A-Z]+)/)?.[1];
   assert.ok(word, 'An opening word should be available');
-  const firstColumn = 8 - Math.floor(word.length / 2);
+  const { row, column } = firstSquare ?? { row: 8, column: 8 - Math.floor(word.length / 2) };
   for (const [index, letter] of [...word].entries()) {
     await button(page, new RegExp(`^Rack tile ${letter} `)).first().click();
-    await button(page, new RegExp(`^Board row 8 column ${firstColumn + index}$`)).click();
+    await button(page, new RegExp(`^Board row ${row} column ${column + index}$`)).click();
   }
   await button(page, 'Commit word').click();
 }
@@ -200,6 +200,35 @@ try {
     await visible(page.getByText('Match result', { exact: true }));
   });
 
+  await run('WRD-02', 'WordForge counts and scores a valid word once', async (page) => {
+    await button(page, /WordForge/).click();
+    await page.getByLabel('Solo stake').fill('0');
+    await page.evaluate(() => {
+      // Generate three Es and four Bs before shuffling the seven-tile rack.
+      let draw = 0;
+      Math.random = () => (draw++ % 13 < 3 ? 0.25 : 0);
+    });
+    await button(page, 'Start solo match').click();
+    await button(page, 'Reveal rack').click();
+    const word = page.getByPlaceholder(/Type a word/);
+    const play = button(page, 'Play');
+    await word.fill('BE');
+    await play.click();
+    await visible(page.getByText('Minimum 3 letters.', { exact: true }));
+    await word.fill('CAT');
+    await play.click();
+    await visible(page.getByText('Use only the letters shown.', { exact: true }));
+    await word.fill('BEE');
+    await play.click();
+    await visible(page.getByText('1 valid words', { exact: true }));
+    await visible(page.getByText('15 pts', { exact: true }));
+    await word.fill('bee');
+    await play.click();
+    await visible(page.getByText('Already used.', { exact: true }));
+    assert.equal(await page.getByText('1 valid words', { exact: true }).count(), 1);
+    assert.equal(await page.getByText('15 pts', { exact: true }).count(), 1);
+  });
+
   await run('LUD-07', 'Ludo rolls six and launches an available token', async (page) => {
     await page.evaluate(() => { Math.random = () => 0.99; });
     await button(page, /Ludo Rush/).click();
@@ -230,6 +259,22 @@ try {
     await assertFits(page, 390);
   });
 
+  await run('CHS-02', 'Chess rejects an illegal pawn move and settles a resignation', async (page) => {
+    await button(page, /Grandline Chess/).click();
+    await page.getByLabel('Solo stake').fill('0');
+    await button(page, 'Start solo match').click();
+    const squares = page.locator('.grid-cols-8 > button');
+    const pawn = await squares.nth(52).innerText();
+    assert.ok(pawn);
+    await squares.nth(52).click();
+    await squares.nth(28).click();
+    assert.equal(await squares.nth(52).innerText(), pawn);
+    assert.equal(await squares.nth(28).innerText(), '');
+    await button(page, 'Resign').click();
+    await visible(page.getByText('Match result', { exact: true }));
+    await visible(page.getByText('LOSS', { exact: true }));
+  });
+
   await run('WHT-01', 'Whot opens a solo game and accepts a draw from the market', async (page) => {
     await button(page, /Whot Arena/).click();
     await page.getByLabel('Solo stake').fill('0');
@@ -243,6 +288,23 @@ try {
     await draw.click();
     assert.ok(await handCount() > before, 'Drawing increases the player hand');
     await assertFits(page, 390);
+  });
+
+  await run('WHT-02', 'Whot hides the next player hand until reveal', async (page) => {
+    await button(page, /Whot Arena/).click();
+    await button(page, 'Friends online').click();
+    await page.getByLabel('Stake per player').fill('0');
+    await button(page, 'Open friends table').click();
+    const draw = button(page, 'Draw from market');
+    const reveal = button(page, 'Reveal hand');
+    await visible(reveal);
+    assert.equal(await draw.count(), 0);
+    await reveal.click();
+    await draw.click();
+    await visible(reveal);
+    assert.equal(await draw.count(), 0);
+    await reveal.click();
+    await visible(draw);
   });
 
   await run('SCR-01', 'Scrabble solo scores an opening word and completes the match', async (page) => {
@@ -268,6 +330,16 @@ try {
     assert.equal(await button(page, 'Hidden rack tile').count(), 7);
     await button(page, 'Reveal next rack').click();
     assert.equal(await button(page, /^Rack tile/).count(), 7);
+  });
+
+  await run('SCR-03', 'Scrabble rejects an opening word that misses the centre star', async (page) => {
+    await button(page, /Scrabble Social/).click();
+    await page.getByLabel('Solo stake').fill('0');
+    await button(page, 'Start solo match').click();
+    await placeOpeningWord(page, { row: 7, column: 5 });
+    await visible(page.getByText('Opening word must cover the center star.', { exact: true }));
+    assert.equal(await page.getByText(/^[1-9]\d* pts$/).count(), 0);
+    assert.equal(await button(page, 'Hidden rack tile').count(), 0);
   });
 
   await run('PRO-01', 'profile menu opens, shows locked email and birthday, and returns to Profile', async (page) => {

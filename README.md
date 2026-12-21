@@ -6,7 +6,7 @@ Cerebro is a browser and mobile game app for Ludo Rush, Grandline Chess, Whot Ar
 
 [Open the QA case study](qa/README.md) for the test plan, defect reports, runnable Playwright and Ludo checks, and a dated execution report. The report distinguishes local results, the committed GitHub baseline, and scenarios that need live or device testing.
 
-[Download the Cerebro QA portfolio PDF](qa/reports/Skill-Arena-QA-Case-Study.pdf) or open the [section-by-section results](qa/reports/section-by-section.md).
+[Download the Cerebro QA portfolio PDF](qa/reports/Skill-Arena-QA-Case-Study.pdf), explore the [product and feedback history](qa/project-history.md), or open the [section-by-section results](qa/reports/section-by-section.md).
 
 ## Project guides
 

@@ -46,12 +46,6 @@
     .note { border-left: 3px solid var(--green); padding: 8pt 11pt; background: var(--wash); margin: 11pt 0; }
     .note p:last-child { margin-bottom: 0; }
     .open { color: var(--warn); font-weight: 700; }
-    .pass { color: var(--green); font-weight: 700; }
-    ol { padding-left: 17pt; margin: 7pt 0 11pt; }
-    li { padding-left: 3pt; margin-bottom: 3pt; }
-    .paired { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13pt; }
-    .paired > div { padding: 10pt; border: 1px solid var(--line); }
-    .paired p { margin-bottom: 0; }
     code { font: 9pt ui-monospace, "Courier New", monospace; }
     @media print {
       body { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
@@ -70,58 +64,49 @@
       <div class="header"><span class="wordmark">CEREBRO</span><span class="meta">Software quality assurance portfolio</span></div>
       <p class="kicker">Independent web and mobile project</p>
       <h1 id="overview">Cerebro<br>QA case study</h1>
-      <p class="lead">I turned player feedback into a test plan, reproducible bug reports, and automated regression coverage for a five-game platform.</p>
+      <p class="lead">I built a mobile game arena where friends can play, invite each other, and follow tournaments. I turned my playtest findings into reproducible checks for every game and for the app features they share.</p>
       <p class="byline"><strong>Samuel Oluwapelumi Animashaun</strong><br>Project owner and QA tester &nbsp;|&nbsp; Evidence recorded December 21, 2026</p>
 
       <div class="stats" aria-label="Local QA results">
-        <div class="stat"><strong>26</strong><span>Local functional checks</span></div>
-        <div class="stat"><strong>25</strong><span>Local passes</span></div>
+        <div class="stat"><strong>30</strong><span>Local functional checks</span></div>
+        <div class="stat"><strong>29</strong><span>Local passes</span></div>
         <div class="stat"><strong>1</strong><span>Local failure</span></div>
       </div>
 
-      <h2>Product and test scope</h2>
-      <p>Cerebro brings Ludo Rush, Grandline Chess, Whot Arena, WordForge, and Scrabble Social into one app with shared account, challenge, and wallet flows. I used feedback from hands-on iPhone testing to prioritize access, match outcomes, and wallet details.</p>
+      <h2>The product</h2>
+      <p>Cerebro pairs an iPhone and Android app with a browser version for friends joining remotely. Players choose a game, play solo or with friends, and can post challenges. The wider product includes chat, tournaments, spectator rooms, profiles, and a Nigerian naira wallet.</p>
       <table>
         <thead><tr><th>Area</th><th>What I checked</th><th>Method</th></tr></thead>
         <tbody>
-          <tr><td>Accounts</td><td>Onboarding retry, underage validation, and password reset form</td><td>Playwright with API fixtures</td></tr>
-          <tr><td>Games</td><td>Room setup, stake and challenge form, solo results, and rack privacy</td><td>Playwright in Chromium</td></tr>
-          <tr><td>Ludo</td><td>Winner and end state, capture, house count, and exact roll</td><td>Deterministic Node tests</td></tr>
-          <tr><td>Wallet and profile</td><td>Bank holder lookup, stale name clearing, and editable versus locked fields</td><td>Playwright with synthetic data</td></tr>
+          <tr><td>Games</td><td>WordForge, Scrabble Social, Grandline Chess, Whot, and Ludo Rush</td><td>Playwright and Node</td></tr>
+          <tr><td>Access and play</td><td>Registration retry, password recovery, room navigation and challenge setup</td><td>Chromium with API fixtures</td></tr>
+          <tr><td>Account and wallet</td><td>Profile access, locked fields, role-based navigation and bank verification</td><td>Synthetic account data</td></tr>
         </tbody>
       </table>
-      <p class="sub">Browser checks used 320px and 390px viewports. The hosted sign-in screen rendered at 390px. The phone evidence comes from installation records and an inspection of the iPhone 16.</p>
+      <p class="sub">I used 320px and 390px browser viewports, historical iPhone playtest feedback, and a separate check of the hosted sign-in screen and installed app.</p>
       <div class="footer"><a href="https://github.com/pelumis285/skillarena/pull/1">GitHub project and evidence</a><span>1 / 3</span></div>
     </section>
 
-    <section class="page" aria-labelledby="ludo">
-      <div class="header"><span class="wordmark">CEREBRO</span><span class="meta">Defect reproduction and retest</span></div>
-      <p class="kicker">BUG-05 &nbsp;|&nbsp; High severity</p>
-      <h1 id="ludo">Ludo continued<br>at 8/8 home</h1>
-      <p class="lead">A two-house player could bring the eighth token home while the match stayed open. Either player could be affected.</p>
-      <h2>How to reproduce</h2>
-      <ol>
-        <li>Start a two-player game and bring one owner to 7/8 home.</li>
-        <li>Roll the exact number needed for the last token and move it.</li>
-        <li>Observe the home counter, controls, and result from both seats.</li>
-      </ol>
-      <div class="paired">
-        <div><h3>Expected</h3><p>The match stops at 8/8. The player who finished wins, and the opponent receives a loss.</p></div>
-        <div><h3>Reported</h3><p>The counter reached 8/8 and gameplay could continue without a result.</p></div>
-      </div>
-      <h2>Root cause and retest</h2>
-      <p>The original React handler calculated the winner inside a state updater, then read it outside the updater before it could reliably run. The local fix resolves the move with the shared game engine before applying the new state.</p>
+    <section class="page" aria-labelledby="games">
+      <div class="header"><span class="wordmark">CEREBRO</span><span class="meta">Per-game testing and regression</span></div>
+      <p class="kicker">Five games, five sets of acceptance checks</p>
+      <h1 id="games">Game-by-game QA</h1>
+      <p class="lead">Each title has its own rules and play flow. I tested solo and friend setup in all five, then added gameplay checks suited to each one.</p>
       <table>
-        <thead><tr><th>Cases</th><th>Regression evidence</th><th>Rules result</th></tr></thead>
+        <thead><tr><th>Game</th><th>Playtest feedback or product request</th><th>Verified locally</th></tr></thead>
         <tbody>
-          <tr><td class="nowrap">LUD-01 / 02</td><td>Either owner wins at 8/8. Rolls and moves are rejected after finish.</td><td class="pass">Pass</td></tr>
-          <tr><td>LUD-03</td><td>In a four-player room, the owner wins at 4/4.</td><td class="pass">Pass</td></tr>
-          <tr><td>LUD-04</td><td>Finishing one of two houses at 4/8 keeps the match open.</td><td class="pass">Pass</td></tr>
-          <tr><td>LUD-05 / 06</td><td>A capture can complete the last token. An overshoot cannot.</td><td class="pass">Pass</td></tr>
+          <tr><td><strong>WordForge</strong><br>Words</td><td>Friend flows got stuck or asked the player to choose the game again. Solo play was later added to the scope.</td><td>Solo result, valid word count and scoring, duplicate rejection, and preselected invite form.</td></tr>
+          <tr><td><strong>Scrabble Social</strong></td><td>Reported that play stalled. Wanted a readable board, visible scores, private racks, solo and friend modes.</td><td>Opening score and result, rejection away from the centre star, private handoff, and challenge stake carryover.</td></tr>
+          <tr><td><strong>Grandline Chess</strong></td><td>Wanted solo and friend rooms with a responsive computer opponent.</td><td>Legal e4 and a reply, blocked e2–e5, and a loss result after resignation.</td></tr>
+          <tr><td><strong>Whot</strong></td><td>Wanted simple solo and friend play, visible opponents, and concealed hands.</td><td>Market draw and a private reveal between turns on the same device.</td></tr>
+          <tr><td><strong>Ludo Rush</strong></td><td>Reported misplaced counters, obscured dice, incorrect captures and games continuing at 8/8.</td><td>Launch with a six, capture, exact roll, 8/8 for either player, and 4/4 for a four-player seat.</td></tr>
         </tbody>
       </table>
-      <div class="note"><p><strong>Next acceptance check.</strong> Reproduce the final turn through the app UI and verify the result screen and one-time settlement on both seats. The rules tests establish the expected game state.</p></div>
-      <div class="footer"><a href="https://github.com/pelumis285/skillarena/blob/qa/portfolio-2026-12-21/qa/defects.md">Full defect register</a><span>2 / 3</span></div>
+      <div class="note"><p><strong>Word count example.</strong> With a fixed rack, BEE adds 15 points and one accepted word. Re-entering it leaves both totals unchanged. The current game list names that timed rack game WordForge.</p></div>
+      <h2>Retesting a shared problem</h2>
+      <p>After opening WordForge or Scrabble, earlier invite shortcuts could lead to a challenge screen with no usable way back. I opened each title, set a ₦2,500 stake, entered the challenge form, queued two test addresses, then closed it and returned Home. Both kept the chosen game and stake. Those checks cover the composer and exit.</p>
+      <p class="sub">Independent online sessions, full rule coverage, and the iPhone result and wallet checks remain separate acceptance work.</p>
+      <div class="footer"><a href="https://github.com/pelumis285/skillarena/blob/qa/portfolio-2026-12-21/qa/project-history.md">Product history and playtest feedback</a><span>2 / 3</span></div>
     </section>
 
     <section class="page" aria-labelledby="results">
@@ -132,18 +117,18 @@
         <thead><tr><th>Run</th><th>Pass</th><th>Fail</th><th>Environment</th></tr></thead>
         <tbody>
           <tr><td>Baseline browser comparison</td><td>7</td><td>10</td><td>GitHub commit <code>511c64f</code></td></tr>
-          <tr><td>Candidate browser checks</td><td>19</td><td>1</td><td>Local candidate, API fixtures</td></tr>
+          <tr><td>Candidate browser checks</td><td>23</td><td>1</td><td>Local candidate, API fixtures</td></tr>
           <tr><td>Candidate Ludo rules</td><td>6</td><td>0</td><td>Local Node tests</td></tr>
         </tbody>
       </table>
       <p class="sub">The hosted sign-in check, TypeScript, and web and PWA builds passed separately.</p>
-      <h2>Selected retests</h2>
+      <h2>Shared app features</h2>
       <table>
         <thead><tr><th>Cases</th><th>Observed outcome</th></tr></thead>
         <tbody>
-          <tr><td>Games</td><td>Ludo launches on six, Chess records e4 and a reply, and Whot draws from the market. WordForge and Scrabble reach solo results. Scrabble hides the next rack.</td></tr>
+          <tr><td>Play and social</td><td>Word-game challenges preserve title and stake and queue multiple addresses. Live posting, sharing, chat, tournaments, and spectator roles need staged checks.</td></tr>
           <tr><td>Account</td><td>The onboarding form recovers after a simulated error. The profile phone field is still read-only. <a href="https://github.com/pelumis285/skillarena/issues/2">GitHub issue #2</a></td></tr>
-          <tr><td>Wallet</td><td>The fixture returns the bank holder's name and clears it after the account number changes.</td></tr>
+          <tr><td>Wallet and admin</td><td>The bank fixture resolves the holder and clears stale results. Player navigation hides Admin. Live balances, payouts, and admin reporting need reconciliation.</td></tr>
         </tbody>
       </table>
       <div class="note">

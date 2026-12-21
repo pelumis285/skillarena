@@ -2,9 +2,9 @@
 
 **Test date:** December 21, 2026  
 **Product:** Cerebro, a mobile game app with a companion website  
-**Local result:** 25 passed, 1 failed across 20 Playwright and 6 Node cases
+**Local result:** 29 passed, 1 failed across 24 Playwright and 6 Node cases
 
-The local run uses Chromium at 320px or 390px with synthetic accounts and payment responses. The new gameplay cases cover a limited first move or action in each game. For the earlier GitHub baseline and build details, see the [initial execution report](2026-12-21.md). The owner also reported testing the installed iPhone app across its sections. The historical observations in the [defect register](../defects.md) capture that feedback. Per-case dates, build versions and pass results were not supplied for that hands-on run.
+The local run uses Chromium at 320px or 390px with synthetic accounts and payment responses. Gameplay checks exercise setup and selected rules, privacy, or result behaviors in every confirmed title. For the earlier GitHub baseline and build details, see the [initial execution report](2026-12-21.md). The owner also reported testing the installed iPhone app across its sections. See the [project history](../project-history.md) for how that feedback shaped the tests.
 
 ## Website and iPhone evidence
 
@@ -24,10 +24,12 @@ Cerebro is the owner's project name. The repository's iOS display label is Cereb
 | Game | Local result | Function or path exercised | Further acceptance |
 | --- | --- | --- | --- |
 | Ludo Rush | Pass, SET-01 and LUD-01 through LUD-07 | Solo/friends setup and exit, roll six and launch, `rollLudoMatch`, `moveLudoMatch`, 8/8 and 4/4 finish, capture, exact roll and post-finish control rules | Native result screen and one-time settlement, two-device synchronization, placement and turn animation. |
-| Grandline Chess | Pass, SET-02 and CHS-01 | Solo/friends setup and exit, 64-square board, `makeMove` records e4 and the computer replies | Checkmate, clocks, draw or resignation and friend session behavior. |
-| Whot Arena | Pass, SET-03 and WHT-01 | Solo/friends setup and exit, solo dealing and `applyDraw` through the market control | `applyPlay` special cards, stacked penalties, friend handoff and finish. |
-| WordForge | Pass, SET-04, WRD-01 and CHL-01 | Solo/friends setup and exit, rack reveal and solo result, challenge game and stake carryover | Dictionary and score boundaries, invited opponent joins and plays. |
-| Scrabble Social | Pass, SET-05, SCR-01, SCR-02 and CHL-02 | Solo/friends setup and exit, opening placement, `commitTurn`, result, hidden handoff and challenge form | Board response quality, cross-device turn support and any paid rack reveal. |
+| Grandline Chess | Pass, SET-02 and CHS-01/02 | Solo/friends setup and exit, 64-square board, e4 and computer reply, rejection of e2–e5, loss after resignation | Checkmate, clocks, accepting a draw and friend session behavior. |
+| Whot Arena | Pass, SET-03 and WHT-01/02 | Solo/friends setup and exit, `applyDraw`, initial concealment and private next-hand reveal | `applyPlay` special cards, stacked penalties, remote turns and finish. |
+| WordForge (Words) | Pass, SET-04, WRD-01/02 and CHL-01 | Solo/friends setup, rack reveal, solo result, challenge carryover, valid word count, score, and duplicate, too-short and unavailable-letter rejection | Dictionary edge cases, real public and private invites and online opponent turns. |
+| Scrabble Social | Pass, SET-05, SCR-01 to SCR-03 and CHL-02 | Solo/friends setup, valid score, result, private rack handoff, challenge carryover, and rejected opening away from centre | Full connected-board rules, cross-device turn support and paid rack reveal. |
+
+The owner mentioned “Word Counts.” The confirmed implementation has a valid-word count inside WordForge. A separately named game remains unconfirmed.
 
 ## Accounts, challenges and wallet
 

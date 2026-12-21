@@ -5,12 +5,12 @@
 **Cerebro | Independent QA and development project**
 
 - Translated player feedback into a risk-based test plan, traceable test cases, defect reports and release criteria for a five-game mobile and web platform.
-- Built Playwright regression coverage for signup, password reset, responsive navigation, game setup, private handoff and bank verification using isolated API fixtures.
-- Verified Ludo endgame rules with deterministic tests for both players, capture, exact-roll and four-player boundaries. Documented 25 passes and one reproducible failure across 26 local functional checks, plus a hosted-site smoke check and physical iPhone installation evidence.
+- Built Playwright and Node checks for all five games, covering scoring, invalid moves, handoff privacy, match completion, signup, challenge setup and bank verification.
+- Recorded 29 passes across 30 local functional checks, reproduced a profile defect, and documented hosted-website and iPhone installation evidence separately.
 
 ## Portfolio description
 
-I developed and installed Cerebro on iPhone, then used my hands-on testing and earlier bug reports to build a reproducible QA project. I organized the evidence by game and app section and compared a clean GitHub baseline against a newer working build. My main case study follows a Ludo match that continued after the last token reached home. I verified the winning rule in Node and recorded the separate iPhone, hosted website and live-integration checks.
+I developed and installed Cerebro on iPhone, then used hands-on testing and earlier bug reports to build a reproducible QA project. The report covers the full product: five games, the challenge lobby, chat, tournaments, profiles, and the Nigerian wallet. Examples include a WordForge duplicate that leaves the word count unchanged, a private Whot and Scrabble handoff, an illegal Chess move, and either Ludo player finishing at 8/8. The results separate local browser and rules tests from hosted and physical-device evidence.
 
 ## Interview example
 

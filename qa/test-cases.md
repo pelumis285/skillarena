@@ -12,8 +12,10 @@ The browser scripts use isolated synthetic sessions. The [section-by-section rep
 | SET-01 to SET-05 | Open Ludo, Chess, Whot, WordForge, and Scrabble respectively. Inspect the solo action, switch to friends, then go Back at 390px. | Correct game setup opens, both modes appear, content fits and Back returns Home. |
 | CHL-01 / CHL-02 | Open WordForge or Scrabble, set 2,500 NGN and start an online challenge. Queue two test addresses, close the composer, then go Home. | Title is preselected, stake carried over, both addresses queued, and exit is usable. |
 | WRD-01 | Start a solo WordForge round, reveal the rack, and finish the turn. | Match result appears after the round. |
+| WRD-02 | Start with a deterministic rack. Submit BE, CAT, BEE, then bee. | Too-short and unavailable-letter submissions are rejected. BEE gets 15 points and one valid word. The duplicate does not change either value. |
 | SCR-01 | Start Scrabble solo, count board/rack positions, cover the centre star with a valid word, and finish. | Board has 225 squares and rack has seven tiles, opening word scores, and match result appears. |
 | SCR-02 | Start the Scrabble friend table, play an opening word, and reveal the next rack. | Handoff exposes zero letter controls and seven hidden tiles until Reveal is clicked. |
+| SCR-03 | Place a dictionary word away from the centre star on a fresh board, then commit. | An opening-square message appears, scores stay at zero, and the current rack remains visible. |
 | PRO-01 | Go to Profile, open the hamburger menu and Profile Settings, then go Back. | Email and birthday are read-only. Navigation returns to Profile without overflow. |
 | PRO-02 | Open Profile Settings and inspect the registered phone field. | Player can edit the phone. Verify save, validation and reload separately after a fix. |
 | ADM-01 | Sign in as a player and inspect navigation. | Admin tab is absent for the player role. |
@@ -25,7 +27,9 @@ The browser scripts use isolated synthetic sessions. The [section-by-section rep
 | LUD-06 | At 7/8, roll two when the last token needs one. | Overshoot is rejected and the count stays 7/8. |
 | LUD-07 | Use a deterministic roll of six, open the solo board, and select a red token. | Eight tokens are offered, one launches, and the player can roll again. |
 | CHS-01 | Launch Chess solo, count board squares, and play e2–e4. | Board has 64 squares. The move list records e4 and a computer response. |
+| CHS-02 | Try e2–e5, then resign. | The pawn stays on e2, e5 stays empty, and the result shows a loss after resignation. |
 | WHT-01 | Launch Whot solo and draw from the market. | A playable table opens and the player's hand gains a card. |
+| WHT-02 | Open a friend table, reveal the first hand, draw, and reveal the next hand. | Cards are concealed until reveal, and the next turn also has a reveal step. |
 
 ## Manual and integration runbook
 

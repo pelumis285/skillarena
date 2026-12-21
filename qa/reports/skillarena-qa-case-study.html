@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cerebro | Software QA Case Study</title>
+  <style>
+    @page { size: letter; margin: 0; }
+    * { box-sizing: border-box; }
+    :root {
+      --ink: #152e2b;
+      --muted: #435653;
+      --green: #126151;
+      --line: #c9dbd4;
+      --wash: #eff6f1;
+      --warn: #804114;
+    }
+    body { margin: 0; color: var(--ink); background: #dbe6e0; font: 10.5pt/1.45 "Avenir Next", "Trebuchet MS", sans-serif; }
+    .page { position: relative; width: 8.5in; height: 11in; padding: .57in .66in .72in; margin: 20px auto; background: white; }
+    .page + .page { break-before: page; }
+    .header, .footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .header { padding-bottom: 12pt; border-bottom: 1px solid var(--line); }
+    .wordmark { font-weight: 800; letter-spacing: .13em; font-size: 9pt; }
+    .meta, .footer { color: var(--muted); font-size: 9pt; }
+    .footer { position: absolute; bottom: .42in; left: .66in; right: .66in; padding-top: 10pt; border-top: 1px solid var(--line); }
+    h1, h2, .stat strong { font-family: Georgia, serif; }
+    h1 { font-size: 36pt; line-height: 1.04; letter-spacing: -.035em; margin: 6pt 0 12pt; }
+    h2 { font-size: 19pt; line-height: 1.13; letter-spacing: -.015em; margin: 20pt 0 7pt; }
+    h3 { font-size: 11pt; margin: 0 0 3pt; }
+    p { margin: 0 0 8pt; }
+    a { color: var(--green); text-underline-offset: 2px; }
+    .kicker { color: var(--green); font-size: 9pt; font-weight: 800; letter-spacing: .10em; text-transform: uppercase; margin: 25pt 0 0; }
+    .lead { font-size: 12pt; line-height: 1.48; max-width: 460pt; }
+    .byline { color: var(--muted); margin-top: 14pt; }
+    .byline strong { color: var(--ink); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 21pt 0; background: var(--wash); border: 1px solid var(--line); border-top: 3px solid var(--green); }
+    .stat { padding: 11pt 14pt; }
+    .stat + .stat { border-left: 1px solid var(--line); }
+    .stat strong { display: block; font-size: 26pt; line-height: 1.05; margin-bottom: 5pt; }
+    .stat span { color: var(--muted); font-weight: 600; font-size: 9pt; }
+    table { width: 100%; border-collapse: collapse; margin: 9pt 0 11pt; font-size: 9.5pt; }
+    th { background: var(--wash); font-size: 8.5pt; letter-spacing: .04em; }
+    th, td { vertical-align: top; text-align: left; padding: 6pt 8pt; border-bottom: 1px solid var(--line); }
+    th:first-child, .nowrap { white-space: nowrap; }
+    .sub { color: var(--muted); font-size: 9.5pt; }
+    .note { border-left: 3px solid var(--green); padding: 8pt 11pt; background: var(--wash); margin: 11pt 0; }
+    .note p:last-child { margin-bottom: 0; }
+    .open { color: var(--warn); font-weight: 700; }
+    code { font: 9pt ui-monospace, "Courier New", monospace; }
+    @media print {
+      body { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .page { margin: 0; }
+    }
+    @media screen and (max-width: 816px) {
+      .page { width: 100%; height: auto; min-height: 11in; margin: 0 0 16px; padding-inline: clamp(15px, 6vw, 63px); }
+      .footer { left: clamp(15px, 6vw, 63px); right: clamp(15px, 6vw, 63px); }
+      h1 { font-size: clamp(29px, 6vw, 48px); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="page" aria-labelledby="overview">
+      <div class="header"><span class="wordmark">CEREBRO</span><span class="meta">Software quality assurance portfolio</span></div>
+      <p class="kicker">Independent web and mobile project</p>
+      <h1 id="overview">Cerebro<br>QA case study</h1>
+      <p class="lead">I built a mobile game arena where friends can play, invite each other, and follow tournaments. I turned my playtest findings into reproducible checks for every game and for the app features they share.</p>
+      <p class="byline"><strong>Samuel Oluwapelumi Animashaun</strong><br>Project owner and QA tester &nbsp;|&nbsp; Evidence recorded December 21, 2026</p>
+
+      <div class="stats" aria-label="Local QA results">
+        <div class="stat"><strong>30</strong><span>Local functional checks</span></div>
+        <div class="stat"><strong>29</strong><span>Local passes</span></div>
+        <div class="stat"><strong>1</strong><span>Local failure</span></div>
+      </div>
+
+      <h2>The product</h2>
+      <p>Cerebro pairs an iPhone and Android app with a browser version for friends joining remotely. Players choose a game, play solo or with friends, and can post challenges. The wider product includes chat, tournaments, spectator rooms, profiles, and a Nigerian naira wallet.</p>
+      <table>
+        <thead><tr><th>Area</th><th>What I checked</th><th>Method</th></tr></thead>
+        <tbody>
+          <tr><td>Games</td><td>WordForge, Scrabble Social, Grandline Chess, Whot, and Ludo Rush</td><td>Playwright and Node</td></tr>
+          <tr><td>Access and play</td><td>Registration retry, password recovery, room navigation and challenge setup</td><td>Chromium with API fixtures</td></tr>
+          <tr><td>Account and wallet</td><td>Profile access, locked fields, role-based navigation and bank verification</td><td>Synthetic account data</td></tr>
+        </tbody>
+      </table>
+      <p class="sub">I used 320px and 390px browser viewports, historical iPhone playtest feedback, and a separate check of the hosted sign-in screen and installed app.</p>
+      <div class="footer"><a href="https://github.com/pelumis285/skillarena/pull/1">GitHub project and evidence</a><span>1 / 3</span></div>
+    </section>
+
+    <section class="page" aria-labelledby="games">
+      <div class="header"><span class="wordmark">CEREBRO</span><span class="meta">Per-game testing and regression</span></div>
+      <p class="kicker">Five games, five sets of acceptance checks</p>
+      <h1 id="games">Game-by-game QA</h1>
+      <p class="lead">Each title has its own rules and play flow. I tested solo and friend setup in all five, then added gameplay checks suited to each one.</p>
+      <table>
+        <thead><tr><th>Game</th><th>Playtest feedback or product request</th><th>Verified locally</th></tr></thead>
+        <tbody>
+          <tr><td><strong>WordForge</strong><br>Words</td><td>Friend flows got stuck or asked the player to choose the game again. Solo play was later added to the scope.</td><td>Solo result, valid word count and scoring, duplicate rejection, and preselected invite form.</td></tr>
+          <tr><td><strong>Scrabble Social</strong></td><td>Reported that play stalled. Wanted a readable board, visible scores, private racks, solo and friend modes.</td><td>Opening score and result, rejection away from the centre star, private handoff, and challenge stake carryover.</td></tr>
+          <tr><td><strong>Grandline Chess</strong></td><td>Wanted solo and friend rooms with a responsive computer opponent.</td><td>Legal e4 and a reply, blocked e2–e5, and a loss result after resignation.</td></tr>
+          <tr><td><strong>Whot</strong></td><td>Wanted simple solo and friend play, visible opponents, and concealed hands.</td><td>Market draw and a private reveal between turns on the same device.</td></tr>
+          <tr><td><strong>Ludo Rush</strong></td><td>Reported misplaced counters, obscured dice, incorrect captures and games continuing at 8/8.</td><td>Launch with a six, capture, exact roll, 8/8 for either player, and 4/4 for a four-player seat.</td></tr>
+        </tbody>
+      </table>
+      <div class="note"><p><strong>Word count example.</strong> With a fixed rack, BEE adds 15 points and one accepted word. Re-entering it leaves both totals unchanged. The current game list names that timed rack game WordForge.</p></div>
+      <h2>Retesting a shared problem</h2>
+      <p>After opening WordForge or Scrabble, earlier invite shortcuts could lead to a challenge screen with no usable way back. I opened each title, set a ₦2,500 stake, entered the challenge form, queued two test addresses, then closed it and returned Home. Both kept the chosen game and stake. Those checks cover the composer and exit.</p>
+      <p class="sub">Independent online sessions, full rule coverage, and the iPhone result and wallet checks remain separate acceptance work.</p>
+      <div class="footer"><a href="https://github.com/pelumis285/skillarena/blob/qa/portfolio-2026-12-21/qa/project-history.md">Product history and playtest feedback</a><span>2 / 3</span></div>
+    </section>
+
+    <section class="page" aria-labelledby="results">
+      <div class="header"><span class="wordmark">CEREBRO</span><span class="meta">Test execution and release decision</span></div>
+      <p class="kicker">December 21, 2026 test run</p>
+      <h1 id="results">What passed and<br>what is still open</h1>
+      <table>
+        <thead><tr><th>Run</th><th>Pass</th><th>Fail</th><th>Environment</th></tr></thead>
+        <tbody>
+          <tr><td>Baseline browser comparison</td><td>7</td><td>10</td><td>GitHub commit <code>511c64f</code></td></tr>
+          <tr><td>Candidate browser checks</td><td>23</td><td>1</td><td>Local candidate, API fixtures</td></tr>
+          <tr><td>Candidate Ludo rules</td><td>6</td><td>0</td><td>Local Node tests</td></tr>
+        </tbody>
+      </table>
+      <p class="sub">The hosted sign-in check, TypeScript, and web and PWA builds passed separately.</p>
+      <h2>Shared app features</h2>
+      <table>
+        <thead><tr><th>Cases</th><th>Observed outcome</th></tr></thead>
+        <tbody>
+          <tr><td>Play and social</td><td>Word-game challenges preserve title and stake and queue multiple addresses. Live posting, sharing, chat, tournaments, and spectator roles need staged checks.</td></tr>
+          <tr><td>Account</td><td>The onboarding form recovers after a simulated error. The profile phone field is still read-only. <a href="https://github.com/pelumis285/skillarena/issues/2">GitHub issue #2</a></td></tr>
+          <tr><td>Wallet and admin</td><td>The bank fixture resolves the holder and clears stale results. Player navigation hides Admin. Live balances, payouts, and admin reporting need reconciliation.</td></tr>
+        </tbody>
+      </table>
+      <div class="note">
+        <p class="open">Physical iPhone evidence</p>
+        <p>Earlier installations launched on iPhone 11 and 16. The current iPhone 16 still has Cerebrum 1.0 (build 1), but iOS blocks launch. The previous signing profile expired, and Xcode needs an Apple account to renew it.</p>
+      </div>
+      <h2>Release decision</h2>
+      <p>Release sign-off is pending current device acceptance, real email delivery, Paystack sandbox settlement, multiplayer, and tournaments.</p>
+      <div class="footer"><a href="https://github.com/pelumis285/skillarena/blob/qa/portfolio-2026-12-21/qa/reports/section-by-section.md">Results by game and app section</a><span>3 / 3</span></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skill Arena | Software QA Case Study</title>
+  <style>
+    @page { size: letter; margin: 0; }
+    * { box-sizing: border-box; }
+    :root {
+      --ink: #152e2b;
+      --muted: #435653;
+      --green: #126151;
+      --line: #c9dbd4;
+      --wash: #eff6f1;
+      --warn: #804114;
+    }
+    body { margin: 0; color: var(--ink); background: #dbe6e0; font: 10.5pt/1.45 "Avenir Next", "Trebuchet MS", sans-serif; }
+    .page { position: relative; width: 8.5in; height: 11in; padding: .57in .66in .72in; margin: 20px auto; background: white; }
+    .page + .page { break-before: page; }
+    .header, .footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .header { padding-bottom: 12pt; border-bottom: 1px solid var(--line); }
+    .wordmark { font-weight: 800; letter-spacing: .13em; font-size: 9pt; }
+    .meta, .footer { color: var(--muted); font-size: 9pt; }
+    .footer { position: absolute; bottom: .42in; left: .66in; right: .66in; padding-top: 10pt; border-top: 1px solid var(--line); }
+    h1, h2, .stat strong { font-family: Georgia, serif; }
+    h1 { font-size: 36pt; line-height: 1.04; letter-spacing: -.035em; margin: 6pt 0 12pt; }
+    h2 { font-size: 19pt; line-height: 1.13; letter-spacing: -.015em; margin: 20pt 0 7pt; }
+    h3 { font-size: 11pt; margin: 0 0 3pt; }
+    p { margin: 0 0 8pt; }
+    a { color: var(--green); text-underline-offset: 2px; }
+    .kicker { color: var(--green); font-size: 9pt; font-weight: 800; letter-spacing: .10em; text-transform: uppercase; margin: 25pt 0 0; }
+    .lead { font-size: 12pt; line-height: 1.48; max-width: 460pt; }
+    .byline { color: var(--muted); margin-top: 14pt; }
+    .byline strong { color: var(--ink); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 21pt 0; background: var(--wash); border: 1px solid var(--line); border-top: 3px solid var(--green); }
+    .stat { padding: 11pt 14pt; }
+    .stat + .stat { border-left: 1px solid var(--line); }
+    .stat strong { display: block; font-size: 26pt; line-height: 1.05; margin-bottom: 5pt; }
+    .stat span { color: var(--muted); font-weight: 600; font-size: 9pt; }
+    table { width: 100%; border-collapse: collapse; margin: 9pt 0 11pt; font-size: 9.5pt; }
+    th { background: var(--wash); font-size: 8.5pt; letter-spacing: .04em; }
+    th, td { vertical-align: top; text-align: left; padding: 6pt 8pt; border-bottom: 1px solid var(--line); }
+    th:first-child, .nowrap { white-space: nowrap; }
+    .sub { color: var(--muted); font-size: 9.5pt; }
+    .note { border-left: 3px solid var(--green); padding: 8pt 11pt; background: var(--wash); margin: 11pt 0; }
+    .note p:last-child { margin-bottom: 0; }
+    .open { color: var(--warn); font-weight: 700; }
+    .pass { color: var(--green); font-weight: 700; }
+    ol { padding-left: 17pt; margin: 7pt 0 11pt; }
+    li { padding-left: 3pt; margin-bottom: 3pt; }
+    .paired { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13pt; }
+    .paired > div { padding: 10pt; border: 1px solid var(--line); }
+    .paired p { margin-bottom: 0; }
+    code { font: 9pt ui-monospace, "Courier New", monospace; }
+    @media print {
+      body { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      .page { margin: 0; }
+    }
+    @media screen and (max-width: 816px) {
+      .page { width: 100%; height: auto; min-height: 11in; margin: 0 0 16px; padding-inline: clamp(15px, 6vw, 63px); }
+      .footer { left: clamp(15px, 6vw, 63px); right: clamp(15px, 6vw, 63px); }
+      h1 { font-size: clamp(29px, 6vw, 48px); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="page" aria-labelledby="overview">
+      <div class="header"><span class="wordmark">SKILL ARENA</span><span class="meta">Software quality assurance portfolio</span></div>
+      <p class="kicker">Independent web and mobile project</p>
+      <h1 id="overview">Skill Arena<br>QA case study</h1>
+      <p class="lead">I turned player feedback into a test plan, reproducible bug reports, and automated regression coverage for a five-game platform.</p>
+      <p class="byline"><strong>Samuel Oluwapelumi Animashaun</strong><br>Project owner and QA tester &nbsp;|&nbsp; Evidence recorded December 21, 2026</p>
+
+      <div class="stats" aria-label="Local QA results">
+        <div class="stat"><strong>23</strong><span>Functional checks run</span></div>
+        <div class="stat"><strong>22</strong><span>Local passes</span></div>
+        <div class="stat"><strong>1</strong><span>Confirmed open defect</span></div>
+      </div>
+
+      <h2>Product and test scope</h2>
+      <p>Skill Arena brings Ludo Rush, Grandline Chess, Whot Arena, WordForge, and Scrabble Social into one app with shared account, challenge, and wallet flows. My highest-risk scenarios were getting into the app, reaching the correct match result, and handling wallet details.</p>
+      <table>
+        <thead><tr><th>Area</th><th>What I checked</th><th>Method</th></tr></thead>
+        <tbody>
+          <tr><td>Accounts</td><td>Onboarding retry, underage validation, and password reset form</td><td>Playwright with API fixtures</td></tr>
+          <tr><td>Games</td><td>Room setup, stake and challenge form, solo results, and rack privacy</td><td>Playwright in Chromium</td></tr>
+          <tr><td>Ludo</td><td>Winner and end state, capture, house count, and exact roll</td><td>Deterministic Node tests</td></tr>
+          <tr><td>Wallet and profile</td><td>Bank holder lookup, stale name clearing, and editable versus locked fields</td><td>Playwright with synthetic data</td></tr>
+        </tbody>
+      </table>
+      <p class="sub">Browser checkpoints used 320px and 390px viewports. The report separates the committed GitHub baseline from the newer local candidate.</p>
+      <div class="footer"><a href="https://github.com/pelumis285/skillarena/pull/1">GitHub project and evidence</a><span>1 / 3</span></div>
+    </section>
+
+    <section class="page" aria-labelledby="ludo">
+      <div class="header"><span class="wordmark">SKILL ARENA</span><span class="meta">Defect reproduction and retest</span></div>
+      <p class="kicker">BUG-05 &nbsp;|&nbsp; High severity</p>
+      <h1 id="ludo">Ludo continued<br>at 8/8 home</h1>
+      <p class="lead">A two-house player could bring the eighth token home while the match stayed open. Either player could be affected.</p>
+      <h2>How to reproduce</h2>
+      <ol>
+        <li>Start a two-player game and bring one owner to 7/8 home.</li>
+        <li>Roll the exact number needed for the last token and move it.</li>
+        <li>Observe the home counter, controls, and result from both seats.</li>
+      </ol>
+      <div class="paired">
+        <div><h3>Expected</h3><p>The match stops at 8/8. The player who finished wins, and the opponent receives a loss.</p></div>
+        <div><h3>Reported</h3><p>The counter reached 8/8 and gameplay could continue without a result.</p></div>
+      </div>
+      <h2>Root cause and retest</h2>
+      <p>The original React handler calculated the winner inside a state updater, then read it outside the updater before it could reliably run. The local fix resolves the move with the shared game engine before applying the new state.</p>
+      <table>
+        <thead><tr><th>Cases</th><th>Regression evidence</th><th>Rules result</th></tr></thead>
+        <tbody>
+          <tr><td class="nowrap">LUD-01 / 02</td><td>Either owner wins at 8/8. Rolls and moves are rejected after finish.</td><td class="pass">Pass</td></tr>
+          <tr><td>LUD-03</td><td>In a four-player room, the owner wins at 4/4.</td><td class="pass">Pass</td></tr>
+          <tr><td>LUD-04</td><td>Finishing one of two houses at 4/8 keeps the match open.</td><td class="pass">Pass</td></tr>
+          <tr><td>LUD-05 / 06</td><td>A capture can complete the last token. An overshoot cannot.</td><td class="pass">Pass</td></tr>
+        </tbody>
+      </table>
+      <div class="note"><p><strong>Next acceptance check.</strong> Reproduce the final turn through the app UI and verify the result screen and one-time settlement on both seats. The rules tests establish the expected game state.</p></div>
+      <div class="footer"><a href="https://github.com/pelumis285/skillarena/blob/qa/portfolio-2026-12-21/qa/defects.md">Full defect register</a><span>2 / 3</span></div>
+    </section>
+
+    <section class="page" aria-labelledby="results">
+      <div class="header"><span class="wordmark">SKILL ARENA</span><span class="meta">Test execution and release decision</span></div>
+      <p class="kicker">December 21, 2026 test run</p>
+      <h1 id="results">What passed and<br>what is still open</h1>
+      <table>
+        <thead><tr><th>Run</th><th>Pass</th><th>Fail</th><th>Environment</th></tr></thead>
+        <tbody>
+          <tr><td>Baseline browser comparison</td><td>7</td><td>10</td><td>GitHub commit <code>511c64f</code></td></tr>
+          <tr><td>Candidate browser checks</td><td>16</td><td>1</td><td>Local candidate, API fixtures</td></tr>
+          <tr><td>Candidate Ludo rules</td><td>6</td><td>0</td><td>Local Node tests</td></tr>
+        </tbody>
+      </table>
+      <p class="sub">The baseline comparison includes changed labels and newer features missing from the published baseline. TypeScript and both candidate builds passed separately.</p>
+      <h2>Selected retests</h2>
+      <table>
+        <thead><tr><th>Cases</th><th>Observed outcome</th></tr></thead>
+        <tbody>
+          <tr><td>AUTH-01</td><td>Player card reports a simulated request failure and reaches the dashboard on retry.</td></tr>
+          <tr><td class="nowrap">CHL-01 / 02</td><td>WordForge and Scrabble carry the game and stake into the challenge form and queue two synthetic addresses.</td></tr>
+          <tr><td>SCR-02</td><td>Seven tiles remain private between turns until the next player reveals the rack.</td></tr>
+          <tr><td>WAL-01</td><td>Bank selection returns the fixture holder name and changing the account number clears the old name.</td></tr>
+        </tbody>
+      </table>
+      <div class="note">
+        <p class="open">Open defect &nbsp;|&nbsp; BUG-15 / PRO-02</p>
+        <p>Profile Settings still makes the phone number read-only. Retest editing, validation, save, and reload after the fix. <a href="https://github.com/pelumis285/skillarena/issues/2">GitHub issue #2</a></p>
+      </div>
+      <h2>Release decision</h2>
+      <p>Local regression evidence is recorded. Release sign-off is pending real email delivery, Paystack sandbox settlement, two-client play, tournament progression, and current device acceptance.</p>
+      <div class="footer"><a href="https://github.com/pelumis285/skillarena/blob/qa/portfolio-2026-12-21/qa/reports/2026-12-21.md">Detailed execution report</a><span>3 / 3</span></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -20,11 +20,13 @@ The current local run recorded **22 passed and 1 failed** across 17 browser case
 
 ## Review the work
 
+- [Download the three-page QA portfolio PDF](reports/Skill-Arena-QA-Case-Study.pdf)
 - [Test plan and release gates](test-plan.md)
 - [Test case catalogue and manual runbook](test-cases.md)
 - [Defect reports and feedback traceability](defects.md)
 - [Execution and retest report](reports/2026-12-21.md)
 - [Resume bullets and portfolio description](portfolio-copy.md)
+- [Open defect: registered phone is read-only](https://github.com/pelumis285/skillarena/issues/2)
 
 ## Reproduce locally
 

@@ -57,6 +57,8 @@ This register groups repeated reports under stable IDs. It covers the available 
 
 **Priority** P1 · **Severity** Medium · **Observed** Chromium at 390px, both versions, fixture player
 
+[GitHub issue #2](https://github.com/pelumis285/skillarena/issues/2) tracks the fix and retest.
+
 1. Sign in, open Profile, then open its hamburger menu.
 2. Select Profile Settings and try to edit Registered phone number.
 

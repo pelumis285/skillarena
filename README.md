@@ -6,6 +6,8 @@ Skill Arena is a browser and mobile game platform for Ludo Rush, Grandline Chess
 
 [Open the QA case study](qa/README.md) for the test plan, defect reports, runnable Playwright and Ludo checks, and a dated execution report. The report distinguishes local results, the committed GitHub baseline, and scenarios that need live or device testing.
 
+[Download the QA portfolio PDF](qa/reports/Skill-Arena-QA-Case-Study.pdf)
+
 ## Project guides
 
 - [Web and PWA setup](pwa/README.md)

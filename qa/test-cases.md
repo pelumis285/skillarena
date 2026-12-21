@@ -1,8 +1,8 @@
-# Skill Arena test cases
+# Cerebro test cases
 
 ## Automated cases
 
-The browser scripts use isolated synthetic sessions. The [latest execution report](reports/2026-12-21.md) records the observed outcomes. For action-level assertions, see the [Playwright suite](automation/browser.mjs) and [Ludo rule tests](automation/ludo.test.ts).
+The browser scripts use isolated synthetic sessions. The [section-by-section report](reports/section-by-section.md) records the observed outcomes. For action-level assertions, see the [Playwright suite](automation/browser.mjs) and [Ludo rule tests](automation/ludo.test.ts).
 
 | ID | Procedure | Expected result |
 | --- | --- | --- |
@@ -23,6 +23,9 @@ The browser scripts use isolated synthetic sessions. The [latest execution repor
 | LUD-04 | Finish the fourth token in the first of two houses. | Owner is at 4/8. The match stays open. |
 | LUD-05 | At 7/8, land the last token on an opponent. | Opponent token goes to base and the capturing token finishes the match at 8/8. |
 | LUD-06 | At 7/8, roll two when the last token needs one. | Overshoot is rejected and the count stays 7/8. |
+| LUD-07 | Use a deterministic roll of six, open the solo board, and select a red token. | Eight tokens are offered, one launches, and the player can roll again. |
+| CHS-01 | Launch Chess solo, count board squares, and play e2–e4. | Board has 64 squares. The move list records e4 and a computer response. |
+| WHT-01 | Launch Whot solo and draw from the market. | A playable table opens and the player's hand gains a card. |
 
 ## Manual and integration runbook
 

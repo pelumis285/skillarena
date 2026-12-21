@@ -1,4 +1,4 @@
-# Skill Arena defect and feedback register
+# Cerebro defect and feedback register
 
 This register groups repeated reports under stable IDs. It covers the available project feedback, from early native setup to the latest Ludo result. **Local pass** means the cited assertion passed on the December candidate. **Partial** means only an indicated layer passed. **Historical** means a prior report or development check exists and current confirmation remains due. **Open** means the requested behavior is missing or a current check failed. **Enhancement** identifies a product request.
 

@@ -1,4 +1,4 @@
-# Skill Arena QA test plan
+# Cerebro QA test plan
 
 ## Objective
 

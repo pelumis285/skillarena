@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Skill Arena | Software QA Case Study</title>
+  <title>Cerebro | Software QA Case Study</title>
   <style>
     @page { size: letter; margin: 0; }
     * { box-sizing: border-box; }
@@ -67,20 +67,20 @@
 <body>
   <main>
     <section class="page" aria-labelledby="overview">
-      <div class="header"><span class="wordmark">SKILL ARENA</span><span class="meta">Software quality assurance portfolio</span></div>
+      <div class="header"><span class="wordmark">CEREBRO</span><span class="meta">Software quality assurance portfolio</span></div>
       <p class="kicker">Independent web and mobile project</p>
-      <h1 id="overview">Skill Arena<br>QA case study</h1>
+      <h1 id="overview">Cerebro<br>QA case study</h1>
       <p class="lead">I turned player feedback into a test plan, reproducible bug reports, and automated regression coverage for a five-game platform.</p>
       <p class="byline"><strong>Samuel Oluwapelumi Animashaun</strong><br>Project owner and QA tester &nbsp;|&nbsp; Evidence recorded December 21, 2026</p>
 
       <div class="stats" aria-label="Local QA results">
-        <div class="stat"><strong>23</strong><span>Functional checks run</span></div>
-        <div class="stat"><strong>22</strong><span>Local passes</span></div>
-        <div class="stat"><strong>1</strong><span>Confirmed open defect</span></div>
+        <div class="stat"><strong>26</strong><span>Local functional checks</span></div>
+        <div class="stat"><strong>25</strong><span>Local passes</span></div>
+        <div class="stat"><strong>1</strong><span>Local failure</span></div>
       </div>
 
       <h2>Product and test scope</h2>
-      <p>Skill Arena brings Ludo Rush, Grandline Chess, Whot Arena, WordForge, and Scrabble Social into one app with shared account, challenge, and wallet flows. My highest-risk scenarios were getting into the app, reaching the correct match result, and handling wallet details.</p>
+      <p>Cerebro brings Ludo Rush, Grandline Chess, Whot Arena, WordForge, and Scrabble Social into one app with shared account, challenge, and wallet flows. I used feedback from hands-on iPhone testing to prioritize access, match outcomes, and wallet details.</p>
       <table>
         <thead><tr><th>Area</th><th>What I checked</th><th>Method</th></tr></thead>
         <tbody>
@@ -90,12 +90,12 @@
           <tr><td>Wallet and profile</td><td>Bank holder lookup, stale name clearing, and editable versus locked fields</td><td>Playwright with synthetic data</td></tr>
         </tbody>
       </table>
-      <p class="sub">Browser checkpoints used 320px and 390px viewports. The report separates the committed GitHub baseline from the newer local candidate.</p>
+      <p class="sub">Browser checks used 320px and 390px viewports. The hosted sign-in screen rendered at 390px. The phone evidence comes from installation records and an inspection of the iPhone 16.</p>
       <div class="footer"><a href="https://github.com/pelumis285/skillarena/pull/1">GitHub project and evidence</a><span>1 / 3</span></div>
     </section>
 
     <section class="page" aria-labelledby="ludo">
-      <div class="header"><span class="wordmark">SKILL ARENA</span><span class="meta">Defect reproduction and retest</span></div>
+      <div class="header"><span class="wordmark">CEREBRO</span><span class="meta">Defect reproduction and retest</span></div>
       <p class="kicker">BUG-05 &nbsp;|&nbsp; High severity</p>
       <h1 id="ludo">Ludo continued<br>at 8/8 home</h1>
       <p class="lead">A two-house player could bring the eighth token home while the match stayed open. Either player could be affected.</p>
@@ -125,35 +125,34 @@
     </section>
 
     <section class="page" aria-labelledby="results">
-      <div class="header"><span class="wordmark">SKILL ARENA</span><span class="meta">Test execution and release decision</span></div>
+      <div class="header"><span class="wordmark">CEREBRO</span><span class="meta">Test execution and release decision</span></div>
       <p class="kicker">December 21, 2026 test run</p>
       <h1 id="results">What passed and<br>what is still open</h1>
       <table>
         <thead><tr><th>Run</th><th>Pass</th><th>Fail</th><th>Environment</th></tr></thead>
         <tbody>
           <tr><td>Baseline browser comparison</td><td>7</td><td>10</td><td>GitHub commit <code>511c64f</code></td></tr>
-          <tr><td>Candidate browser checks</td><td>16</td><td>1</td><td>Local candidate, API fixtures</td></tr>
+          <tr><td>Candidate browser checks</td><td>19</td><td>1</td><td>Local candidate, API fixtures</td></tr>
           <tr><td>Candidate Ludo rules</td><td>6</td><td>0</td><td>Local Node tests</td></tr>
         </tbody>
       </table>
-      <p class="sub">The baseline comparison includes changed labels and newer features missing from the published baseline. TypeScript and both candidate builds passed separately.</p>
+      <p class="sub">The hosted sign-in check, TypeScript, and web and PWA builds passed separately.</p>
       <h2>Selected retests</h2>
       <table>
         <thead><tr><th>Cases</th><th>Observed outcome</th></tr></thead>
         <tbody>
-          <tr><td>AUTH-01</td><td>Player card reports a simulated request failure and reaches the dashboard on retry.</td></tr>
-          <tr><td class="nowrap">CHL-01 / 02</td><td>WordForge and Scrabble carry the game and stake into the challenge form and queue two synthetic addresses.</td></tr>
-          <tr><td>SCR-02</td><td>Seven tiles remain private between turns until the next player reveals the rack.</td></tr>
-          <tr><td>WAL-01</td><td>Bank selection returns the fixture holder name and changing the account number clears the old name.</td></tr>
+          <tr><td>Games</td><td>Ludo launches on six, Chess records e4 and a reply, and Whot draws from the market. WordForge and Scrabble reach solo results. Scrabble hides the next rack.</td></tr>
+          <tr><td>Account</td><td>The onboarding form recovers after a simulated error. The profile phone field is still read-only. <a href="https://github.com/pelumis285/skillarena/issues/2">GitHub issue #2</a></td></tr>
+          <tr><td>Wallet</td><td>The fixture returns the bank holder's name and clears it after the account number changes.</td></tr>
         </tbody>
       </table>
       <div class="note">
-        <p class="open">Open defect &nbsp;|&nbsp; BUG-15 / PRO-02</p>
-        <p>Profile Settings still makes the phone number read-only. Retest editing, validation, save, and reload after the fix. <a href="https://github.com/pelumis285/skillarena/issues/2">GitHub issue #2</a></p>
+        <p class="open">Physical iPhone evidence</p>
+        <p>Earlier installations launched on iPhone 11 and 16. The current iPhone 16 still has Cerebrum 1.0 (build 1), but iOS blocks launch. The previous signing profile expired, and Xcode needs an Apple account to renew it.</p>
       </div>
       <h2>Release decision</h2>
-      <p>Local regression evidence is recorded. Release sign-off is pending real email delivery, Paystack sandbox settlement, two-client play, tournament progression, and current device acceptance.</p>
-      <div class="footer"><a href="https://github.com/pelumis285/skillarena/blob/qa/portfolio-2026-12-21/qa/reports/2026-12-21.md">Detailed execution report</a><span>3 / 3</span></div>
+      <p>Release sign-off is pending current device acceptance, real email delivery, Paystack sandbox settlement, multiplayer, and tournaments.</p>
+      <div class="footer"><a href="https://github.com/pelumis285/skillarena/blob/qa/portfolio-2026-12-21/qa/reports/section-by-section.md">Results by game and app section</a><span>3 / 3</span></div>
     </section>
   </main>
 </body>

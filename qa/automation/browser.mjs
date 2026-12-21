@@ -200,6 +200,51 @@ try {
     await visible(page.getByText('Match result', { exact: true }));
   });
 
+  await run('LUD-07', 'Ludo rolls six and launches an available token', async (page) => {
+    await page.evaluate(() => { Math.random = () => 0.99; });
+    await button(page, /Ludo Rush/).click();
+    await page.getByLabel('Solo stake').fill('0');
+    await button(page, 'Start solo match').click();
+    await button(page, 'Roll dice').click();
+    await visible(page.getByText('You rolled 6. Choose a token to move.'));
+    assert.equal(await button(page, /available to move$/).count(), 8);
+    await button(page, /Red token 1, available to move$/).click();
+    await visible(page.getByText('QA Player launches a token out of base.'));
+    await visible(button(page, 'Roll dice'));
+    await assertFits(page, 390);
+  });
+
+  await run('CHS-01', 'Chess opens a 64-square board, records e4 and responds', async (page) => {
+    await button(page, /Grandline Chess/).click();
+    await page.getByLabel('Solo stake').fill('0');
+    await button(page, 'Start solo match').click();
+    const squares = page.locator('.grid-cols-8 > button');
+    assert.equal(await squares.count(), 64);
+    await squares.nth(52).click();
+    await squares.nth(36).click();
+    await visible(page.getByText('e4', { exact: true }));
+    await page.waitForFunction(() => {
+      const moveList = [...document.querySelectorAll('div')].find((el) => el.textContent === 'Move list');
+      return Boolean(moveList?.parentElement?.nextElementSibling?.querySelector('.grid > :nth-child(3)')?.textContent?.trim());
+    });
+    await assertFits(page, 390);
+  });
+
+  await run('WHT-01', 'Whot opens a solo game and accepts a draw from the market', async (page) => {
+    await button(page, /Whot Arena/).click();
+    await page.getByLabel('Solo stake').fill('0');
+    await button(page, 'Start solo match').click();
+    const draw = button(page, 'Draw from market');
+    await visible(draw);
+    const handCount = async () => page.locator('button').evaluateAll((buttons) =>
+      buttons.filter((element) => element.closest('.hide-scrollbar') && element.hasAttribute('aria-label')).length);
+    const before = await handCount();
+    assert.ok(before > 0);
+    await draw.click();
+    assert.ok(await handCount() > before, 'Drawing increases the player hand');
+    await assertFits(page, 390);
+  });
+
   await run('SCR-01', 'Scrabble solo scores an opening word and completes the match', async (page) => {
     await button(page, /Scrabble Social/).click();
     await button(page, 'Start solo match').click();

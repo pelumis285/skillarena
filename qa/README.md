@@ -1,4 +1,4 @@
-# Skill Arena · QA portfolio case study
+# Cerebro · QA portfolio case study
 
 **Project role** — Independent project owner and QA tester  
 **Product** — Web, installable PWA, iOS and Android game platform  
@@ -6,7 +6,7 @@
 
 ## What I tested
 
-I used feedback from building and trying Skill Arena to design regression coverage for account setup, mobile layout, game room navigation, turn rules, and payout setup. I compared the committed GitHub baseline with a newer local candidate, then logged each result against its requirement. Browser automation used Playwright with synthetic users and intercepted API responses. Deterministic Node tests checked Ludo game rules without waiting for random rolls.
+I used feedback from building and testing Cerebro to design regression coverage for account setup, mobile layout, game room navigation, turn rules, and payout setup. The project includes an installed iPhone app and a hosted PWA. The evidence log distinguishes my reported hands-on iPhone testing, verified installation and launch checks, and tests run against the web candidate.
 
 | QA example | What the evidence shows |
 | --- | --- |
@@ -16,11 +16,12 @@ I used feedback from building and trying Skill Arena to design regression covera
 | Mobile signup was clipped or incomplete | The 320px browser check fits the form and exercises validation. A simulated onboarding error also recovers on retry. Physical keyboard and native WebView checks remain open. |
 | Registered phone should be editable | Reproduced on both builds. Profile Settings still marks the number read-only. |
 
-The current local run recorded **22 passed and 1 failed** across 17 browser cases and 6 rules cases. TypeScript, the web build, and the PWA build passed separately. The [execution report](reports/2026-12-21.md) identifies exactly what was verified and what needs another environment.
+The expanded local run recorded **25 passed and 1 failed** across 20 browser cases and 6 rules cases. The hosted website sign-in smoke check passed separately. The [section-by-section report](reports/section-by-section.md) lists each game, account and wallet feature, and physical phone result. The [initial execution report](reports/2026-12-21.md) records the original baseline comparison and build results.
 
 ## Review the work
 
-- [Download the three-page QA portfolio PDF](reports/Skill-Arena-QA-Case-Study.pdf)
+- [Download the Cerebro QA portfolio PDF](reports/Skill-Arena-QA-Case-Study.pdf)
+- [Section-by-section results and iPhone test evidence](reports/section-by-section.md)
 - [Test plan and release gates](test-plan.md)
 - [Test case catalogue and manual runbook](test-cases.md)
 - [Defect reports and feedback traceability](defects.md)

@@ -2,15 +2,15 @@
 
 ## Resume project
 
-**Skill Arena | Independent QA and development project**
+**Cerebro | Independent QA and development project**
 
 - Translated player feedback into a risk-based test plan, traceable test cases, defect reports and release criteria for a five-game mobile and web platform.
 - Built Playwright regression coverage for signup, password reset, responsive navigation, game setup, private handoff and bank verification using isolated API fixtures.
-- Verified Ludo endgame rules with deterministic tests for both players, capture, exact-roll and four-player boundaries. Documented 22 passes and one reproducible defect across 23 local functional checks.
+- Verified Ludo endgame rules with deterministic tests for both players, capture, exact-roll and four-player boundaries. Documented 25 passes and one reproducible failure across 26 local functional checks, plus a hosted-site smoke check and physical iPhone installation evidence.
 
 ## Portfolio description
 
-I developed Skill Arena as an independent project and used it to practice software QA on a product I know well. I turned repeated playtest feedback into reproducible tests and compared a clean GitHub baseline against a newer working build. My main case study follows a Ludo match that continued after the last token reached home. I paired deterministic rules checks with a plan to retest the actual result screen and settlement on mobile. I also isolated external dependencies with browser fixtures and reported where live email, payment-provider and multiplayer evidence was still needed.
+I developed and installed Cerebro on iPhone, then used my hands-on testing and earlier bug reports to build a reproducible QA project. I organized the evidence by game and app section and compared a clean GitHub baseline against a newer working build. My main case study follows a Ludo match that continued after the last token reached home. I verified the winning rule in Node and recorded the separate iPhone, hosted website and live-integration checks.
 
 ## Interview example
 
